@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.1.11
+
+- Update dependencies, including the MCP SDK (1.32.3), TypeScript 7.1 and Vitest 5.1.
 
 - When a problem stops every tool, such as an expired key or web services turned off, the error now names the tool that failed, the Moodle web service function it was calling and the README section with the fix.
 - New tool get_calendar lists the calendar events between a start date and an end date (YYYY-MM-DD), for any dates, so you can ask what is due the week of Dec 1.
