@@ -11,7 +11,10 @@
       "name": "get_my_courses",
       "description": "Lists your current courses with the ID other tools take as course_id. Hides finished and hidden courses.",
       "parameters": [],
-      "example": { "name": "get_my_courses", "arguments": {} }
+      "example": {
+        "name": "get_my_courses",
+        "arguments": {}
+      }
     },
     {
       "name": "get_upcoming_due_dates",
@@ -24,7 +27,14 @@
           "description": "Course IDs from get_my_courses to limit the list. Leave out to cover all current courses."
         }
       ],
-      "example": { "name": "get_upcoming_due_dates", "arguments": { "course_ids": [11] } }
+      "example": {
+        "name": "get_upcoming_due_dates",
+        "arguments": {
+          "course_ids": [
+            11
+          ]
+        }
+      }
     },
     {
       "name": "get_overdue",
@@ -37,7 +47,14 @@
           "description": "Course IDs from get_my_courses to limit the list. Leave out to cover all current courses."
         }
       ],
-      "example": { "name": "get_overdue", "arguments": { "course_ids": [11] } }
+      "example": {
+        "name": "get_overdue",
+        "arguments": {
+          "course_ids": [
+            11
+          ]
+        }
+      }
     },
     {
       "name": "get_calendar",
@@ -62,7 +79,13 @@
           "description": "Course IDs from get_my_courses to limit the list. Leave out to cover all current courses."
         }
       ],
-      "example": { "name": "get_calendar", "arguments": { "start_date": "2026-12-01", "end_date": "2026-12-07" } }
+      "example": {
+        "name": "get_calendar",
+        "arguments": {
+          "start_date": "2026-12-01",
+          "end_date": "2026-12-07"
+        }
+      }
     },
     {
       "name": "get_todo",
@@ -87,7 +110,14 @@
           "description": "How many days back to include overdue work. Default 14."
         }
       ],
-      "example": { "name": "get_todo", "arguments": { "course_ids": [11] } }
+      "example": {
+        "name": "get_todo",
+        "arguments": {
+          "course_ids": [
+            11
+          ]
+        }
+      }
     },
     {
       "name": "get_assignments",
@@ -100,7 +130,12 @@
           "description": "Moodle course ID from get_my_courses."
         }
       ],
-      "example": { "name": "get_assignments", "arguments": { "course_id": 11 } }
+      "example": {
+        "name": "get_assignments",
+        "arguments": {
+          "course_id": 11
+        }
+      }
     },
     {
       "name": "get_assignment_details",
@@ -119,7 +154,13 @@
           "description": "Part of the assignment name. Leave out to read the first assignments by due date."
         }
       ],
-      "example": { "name": "get_assignment_details", "arguments": { "course_id": 11, "assignment_name": "Lab 3" } }
+      "example": {
+        "name": "get_assignment_details",
+        "arguments": {
+          "course_id": 11,
+          "assignment_name": "Lab 3"
+        }
+      }
     },
     {
       "name": "get_quizzes",
@@ -132,7 +173,12 @@
           "description": "Moodle course ID from get_my_courses."
         }
       ],
-      "example": { "name": "get_quizzes", "arguments": { "course_id": 11 } }
+      "example": {
+        "name": "get_quizzes",
+        "arguments": {
+          "course_id": 11
+        }
+      }
     },
     {
       "name": "get_missing_work",
@@ -145,13 +191,19 @@
           "description": "Course IDs from get_my_courses to limit the list. Leave out to cover all current courses."
         }
       ],
-      "example": { "name": "get_missing_work", "arguments": {} }
+      "example": {
+        "name": "get_missing_work",
+        "arguments": {}
+      }
     },
     {
       "name": "get_my_grades",
       "description": "Shows the posted overall grade for every current course, or \"no grade posted yet\".",
       "parameters": [],
-      "example": { "name": "get_my_grades", "arguments": {} }
+      "example": {
+        "name": "get_my_grades",
+        "arguments": {}
+      }
     },
     {
       "name": "get_course_grade_items",
@@ -164,7 +216,12 @@
           "description": "Moodle course ID from get_my_courses."
         }
       ],
-      "example": { "name": "get_course_grade_items", "arguments": { "course_id": 11 } }
+      "example": {
+        "name": "get_course_grade_items",
+        "arguments": {
+          "course_id": 11
+        }
+      }
     },
     {
       "name": "get_course_content",
@@ -177,7 +234,12 @@
           "description": "Moodle course ID from get_my_courses."
         }
       ],
-      "example": { "name": "get_course_content", "arguments": { "course_id": 11 } }
+      "example": {
+        "name": "get_course_content",
+        "arguments": {
+          "course_id": 11
+        }
+      }
     },
     {
       "name": "get_course_page",
@@ -196,7 +258,13 @@
           "description": "Part of the page title, as shown in get_course_content. Leave out to read the first pages."
         }
       ],
-      "example": { "name": "get_course_page", "arguments": { "course_id": 11, "page_name": "Week 1" } }
+      "example": {
+        "name": "get_course_page",
+        "arguments": {
+          "course_id": 11,
+          "page_name": "Week 1"
+        }
+      }
     },
     {
       "name": "get_file",
@@ -209,7 +277,12 @@
           "description": "URL of the course file to download. Use the link from get_course_content."
         }
       ],
-      "example": { "name": "get_file", "arguments": { "file_url": "https://moodle.example.edu/webservice/pluginfile.php/1/mod_resource/content/0/slides.pdf" } }
+      "example": {
+        "name": "get_file",
+        "arguments": {
+          "file_url": "https://moodle.example.edu/webservice/pluginfile.php/1/mod_resource/content/0/slides.pdf"
+        }
+      }
     },
     {
       "name": "get_announcements",
@@ -222,7 +295,14 @@
           "description": "Course IDs from get_my_courses to limit the search. Leave out to cover all current courses."
         }
       ],
-      "example": { "name": "get_announcements", "arguments": { "course_ids": [11] } }
+      "example": {
+        "name": "get_announcements",
+        "arguments": {
+          "course_ids": [
+            11
+          ]
+        }
+      }
     },
     {
       "name": "get_forum_discussions",
@@ -241,7 +321,13 @@
           "description": "Part of the forum name. Leave out to read the first forums of the course."
         }
       ],
-      "example": { "name": "get_forum_discussions", "arguments": { "course_id": 11, "forum_name": "Chat" } }
+      "example": {
+        "name": "get_forum_discussions",
+        "arguments": {
+          "course_id": 11,
+          "forum_name": "Chat"
+        }
+      }
     },
     {
       "name": "get_forum_posts",
@@ -254,7 +340,12 @@
           "description": "Discussion ID shown in get_forum_discussions."
         }
       ],
-      "example": { "name": "get_forum_posts", "arguments": { "discussion_id": 5 } }
+      "example": {
+        "name": "get_forum_posts",
+        "arguments": {
+          "discussion_id": 5
+        }
+      }
     }
   ]
 }

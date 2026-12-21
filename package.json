@@ -1,6 +1,6 @@
 {
   "name": "moodle-student-mcp",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "description": "Moodle MCP server for students. A Model Context Protocol MCP server that gives AI apps like Claude, ChatGPT and Cursor read only access to Moodle courses: assignments, due dates, grades, announcements and course content.",
   "type": "module",
   "main": "build/src/index.js",
@@ -87,8 +87,6 @@
     "announcements",
     "course content",
     "course-content",
-    "moodle grades",
-    "moodle assignments",
     "moodle due dates",
     "moodle announcements",
     "moodle course content",
