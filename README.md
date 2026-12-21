@@ -4,6 +4,8 @@
 [![downloads](https://img.shields.io/npm/dm/moodle-student-mcp.svg)](https://www.npmjs.com/package/moodle-student-mcp)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.AnonymousOnyx22%2Fmoodle--student--mcp-blue.svg)](https://registry.modelcontextprotocol.io/?search=io.github.AnonymousOnyx22%2Fmoodle-student-mcp)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-anonymousonyx22-moodle-student-mcp-856e2911/badge.svg)](https://www.tensorblock.co/mcp/servers/github-anonymousonyx22-moodle-student-mcp-856e2911)
+
 
 Add the server to your AI app with npx. Put your school's Moodle address and your key in the line for your app below, then run it.
 
