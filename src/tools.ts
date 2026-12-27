@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { MoodleApi } from "./moodle.js";
 import { type ToolDef, bullets, fmtUnix, stripHtml } from "./core/tools.js";
-import { ApiError, describeStatus, isSiteWideError, sameOrigin, statusSetupKey } from "./core/http.js";
+import { ApiError, describeStatus, isSiteWideError, sameOrigin, scrubTokens, statusSetupKey } from "./core/http.js";
 import { extractPdfText } from "./core/pdf.js";
 
 /** The largest course file get_file downloads. */
@@ -902,7 +902,19 @@ export const tools: ToolDef<Api>[] = [
         );
       }
       if (!u.searchParams.has("token") && api.token) u.searchParams.set("token", api.token);
-      const res = await fetch(u.toString());
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 20_000);
+      let res: Response;
+      try {
+        res = await fetch(u.toString(), { signal: ctrl.signal });
+      } catch (err) {
+        if ((err as Error).name === "AbortError") {
+          throw new ApiError("File download timed out after 20s. Open it in Moodle instead.", 0);
+        }
+        throw new ApiError(`Could not download file: ${scrubTokens((err as Error).message)}`, 0);
+      } finally {
+        clearTimeout(timer);
+      }
       if (!res.ok) throw new ApiError(describeStatus(res.status), res.status, undefined, statusSetupKey(res.status));
       const name = fileName({ fileurl: u.toString() });
       const link = fileLink({ fileurl: u.toString() });

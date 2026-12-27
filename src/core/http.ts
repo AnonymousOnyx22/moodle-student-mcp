@@ -119,6 +119,11 @@ function originOf(url: string): string {
  * True when a request to the URL would go to the same place as the school's
  * Moodle server. The token may only travel to that place.
  */
+/** Remove Moodle web-service tokens from any error text before surfacing it. */
+export function scrubTokens(text: string): string {
+  return text.replace(/([?&](?:ws)?token=)[^&\s"'\)]+/gi, "$1[REDACTED]");
+}
+
 export function sameOrigin(url: string, baseUrl: string): boolean {
   const target = originOf(url);
   if (!target || target === "null") return false;
@@ -212,7 +217,7 @@ export function createClient(opts: ClientOptions): HttpClient {
       if ((err as Error).name === "AbortError") {
         throw new ApiError(`Request timed out after ${timeout / 1000}s`, 0);
       }
-      throw new ApiError(`Network error: ${(err as Error).message}`, 0);
+      throw new ApiError(`Network error: ${scrubTokens((err as Error).message)}`, 0);
     } finally {
       clearTimeout(timer);
     }
